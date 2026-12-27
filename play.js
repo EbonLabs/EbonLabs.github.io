@@ -77,3 +77,18 @@
     // The black hole leans away from the pointer
     const card = $(".nightboot"), hole = $(".hole"); card.addEventListener("pointermove", e => { if (still.matches) return; const b = card.getBoundingClientRect(); hole.style.setProperty("--x", `${(.5 - (e.clientX - b.left) / b.width) * 34}px`); hole.style.setProperty("--y", `${(.5 - (e.clientY - b.top) / b.height) * 24}px`) })
 }
+
+// Tipping without leaving the page. Nothing is asked of Ko-fi until somebody clicks, and without this the links go to its site
+{
+    const box = document.querySelector(".kofi"), pill = document.querySelector(".tip"), panel = box.querySelector(".panel"), away = new Set()
+    const open = () => {
+        if (!panel.querySelector("iframe")) { const f = document.createElement("iframe"); f.title = "Support Ebon Labs on Ko-fi"; f.allow = "payment"; f.src = "https://ko-fi.com/ebonlabs/?hidefeed=true&widget=true&embed=true"; f.onload = () => panel.classList.add("ready"); panel.append(f) }
+        box.showModal()
+    }
+    for (const a of document.querySelectorAll('a[href="https://ko-fi.com/ebonlabs"]:not([data-out])')) a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || !box.showModal) return; e.preventDefault(); open() })
+    box.querySelector("button").onclick = () => box.close()
+    box.addEventListener("click", e => { if (e.target === box) box.close() })   // the dimmed page around it
+    // The button keeps out of the way of the sticks, and of the section that has one of its own
+    const look = new IntersectionObserver(l => { for (const x of l) x.isIntersecting ? away.add(x.target) : away.delete(x.target); pill.hidden = away.size > 0 })
+    for (const x of document.querySelectorAll(".hero, .coffee")) look.observe(x)
+}
