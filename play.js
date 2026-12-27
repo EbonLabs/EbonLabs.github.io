@@ -70,7 +70,7 @@
     if (!still.matches) requestAnimationFrame(frame); else addEventListener("pointermove", () => all.forEach(draw))
 
     // What the tools are for
-    const job = $("#job"), jobs = [job.textContent, "drives that won't eject", "PCs that won't start", "TVs that can't read your stick", "sticks that suddenly look tiny", "that one old laptop"]; let n = 0
+    const job = $("#job"), jobs = [job.textContent, "drives that won't eject", "PCs that won't start", "TVs that can't read your stick", "sticks that suddenly look tiny", "that one old laptop", "Macs that are mysteriously full"]; let n = 0
     const tell = () => { n = (n + 1) % jobs.length; let k = 0; job.replaceChildren(...jobs[n].split(" ").flatMap((w, i) => { const o = document.createElement("i"); o.textContent = w; o.style.animationDelay = `${k++ * 70}ms`; return i ? [" ", o] : [o] })) }
     if (!still.matches) setInterval(() => { if (seen && !document.hidden) tell() }, 3200)
 
