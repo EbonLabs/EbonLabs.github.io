@@ -63,6 +63,12 @@
         s.el.addEventListener("click", e => { if (e.detail === 0 || moved <= 8) plug(s) })   // a tap or the keyboard does it for you
     }
 
+    // Started here, so nothing further down can stop it
+    let before = 0; function frame(now) { const t = Math.min(.05, (now - before) / 1000); before = now; warp *= 1 - .9 * t; if (seen) { sky(t); move(t) } requestAnimationFrame(frame) }
+    place(); let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; place() } else { const was = H; size(); for (const s of all) { s.y *= H / was; draw(s) } sky(0) } })
+    new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting }).observe(hero)
+    if (!still.matches) requestAnimationFrame(frame); else addEventListener("pointermove", () => all.forEach(draw))
+
     // What the tools are for
     const job = $("#job"), jobs = [job.textContent, "drives that won't eject", "PCs that won't start", "TVs that can't read your stick", "sticks that suddenly look tiny", "that one old laptop"]; let n = 0
     const tell = () => { n = (n + 1) % jobs.length; let k = 0; job.replaceChildren(...jobs[n].split(" ").flatMap((w, i) => { const o = document.createElement("i"); o.textContent = w; o.style.animationDelay = `${k++ * 70}ms`; return i ? [" ", o] : [o] })) }
@@ -87,9 +93,4 @@
             offer(["Try again", () => say("Holiday Photos", no[tries++ % no.length], "no"), true], ["Ask Kerric", () => { say("It's Preview", "One photo, open since Tuesday. Close it and you're good to go.", "yes"); offer(["Do it again", eject, true]) }]) }]
     const open = n => { turn++; fill(null); tabs.forEach((b, i) => b.setAttribute("aria-pressed", i === n)); pages[n]() }
     tabs.forEach((b, i) => b.addEventListener("click", () => open(i))); open(0)
-
-    let before = 0; function frame(now) { const t = Math.min(.05, (now - before) / 1000); before = now; warp *= 1 - .9 * t; if (seen) { sky(t); move(t) } requestAnimationFrame(frame) }
-    place(); let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; place() } else { const was = H; size(); for (const s of all) { s.y *= H / was; draw(s) } sky(0) } })
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting }).observe(hero)
-    if (!still.matches) requestAnimationFrame(frame); else addEventListener("pointermove", () => all.forEach(draw))
 }
