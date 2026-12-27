@@ -76,21 +76,4 @@
 
     // The black hole leans away from the pointer
     const card = $(".nightboot"), hole = $(".hole"); card.addEventListener("pointermove", e => { if (still.matches) return; const b = card.getBoundingClientRect(); hole.style.setProperty("--x", `${(.5 - (e.clientX - b.left) / b.width) * 34}px`); hole.style.setProperty("--y", `${(.5 - (e.clientY - b.top) / b.height) * 24}px`) })
-
-    // A pretend Kerric. Nothing in it touches a real drive
-    const toy = $(".toy"), box = $(".box"), name = box.querySelector("b"), line = box.querySelector("p"), bar = box.querySelector(".bar"), go = box.querySelector(".go"), tabs = [...box.querySelectorAll(".tabs button")]; toy.hidden = false
-    let turn = 0, tries = 0, file = 0; const files = [["windows.iso", "Letting the Windows in."], ["raspberry-pi.img", "Adding one raspberry, no crumble."], ["linux.iso", "Filling your stick with penguins."]]
-    const say = (t, x, how = "") => { name.textContent = t; line.textContent = x; box.classList.remove("no", "yes"); if (how) { void box.offsetWidth; box.classList.add(how) } }
-    const offer = (...l) => { const was = go.contains(document.activeElement); go.replaceChildren(...l.map(([t, f, quiet]) => { const b = document.createElement("button"); b.type = "button"; b.className = quiet ? "button quiet" : "button"; b.textContent = t; b.addEventListener("click", f); return b })); if (was) go.querySelector("button")?.focus() }
-    const fill = n => { bar.hidden = n === null; bar.firstChild.style.width = `${n || 0}%` }
-    const pages = [
-        function write() { fill(null); say(files[file][0], "One file, one stick. What could go wrong?"); offer(["Write it", async () => { const mine = ++turn
-            offer(["Stop", () => { turn++; write() }, true])
-            for (const [t, x] of [["Writing", files[file][1]], ["Checking", "Reading it all back, because trust is earned."]]) { say(t, x); for (let n = 0; n <= 100; n += 4) { if (turn !== mine) return; fill(n); await wait(45) } }
-            if (turn !== mine) return; fill(null); say("All done", "Every last bit matches. Go and start something.", "yes"); file = (file + 1) % files.length; offer(["Write another", write, true]) }]) },
-        function ready() { say("Where's it going?", "Kerric picks the right format, so you don't have to know what one is."); offer(...[["TV", "Films, photos and music, in any size of file. Popcorn not included."], ["Car", "The format car stereos understand best. Your road trip is saved."], ["Console", "Good for films, music and moving files about. Snacks are up to you."], ["Mac and Windows", "An ordinary drive that works in both. World peace next."]].map(([t, x]) => [t, () => { say(`Ready for ${t === "Mac and Windows" ? "both" : `the ${t === "TV" ? t : t.toLowerCase()}`}`, x, "yes"); offer(["Somewhere else", ready, true]) }, true])) },
-        function eject() { say("Holiday Photos", "This drive can't be ejected because something is using it."); const no = ["Still no.", "Something is using it. Your Mac would rather not say what.", "Have you tried turning your back on it?", "It's in use by something. Honestly, that's all you're getting."]
-            offer(["Try again", () => say("Holiday Photos", no[tries++ % no.length], "no"), true], ["Ask Kerric", () => { say("It's Preview", "One photo, open since Tuesday. Close it and you're good to go.", "yes"); offer(["Do it again", eject, true]) }]) }]
-    const open = n => { turn++; fill(null); tabs.forEach((b, i) => b.setAttribute("aria-pressed", i === n)); pages[n]() }
-    tabs.forEach((b, i) => b.addEventListener("click", () => open(i))); open(0)
 }
