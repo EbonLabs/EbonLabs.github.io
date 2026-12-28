@@ -8,12 +8,13 @@
     // Stars come towards you, and faster when something gets plugged in
     const c = $("canvas"), g = c.getContext("2d"), stars = Array.from({ length: 240 }, () => ({ x: rand(-1, 1), y: rand(-1, 1), z: rand(.05, 1) }))
     const size = () => { W = hero.clientWidth; H = hero.clientHeight; const d = Math.min(devicePixelRatio || 1, 2); c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0) }
+    let ink; const dye = () => { const l = getComputedStyle(document.documentElement); ink = ["--star", "--star2"].map(n => l.getPropertyValue(n).trim()) }; dye()
     function sky(t) {
         g.clearRect(0, 0, W, H); g.lineCap = "round"; const v = (.035 + warp * 1.5) * t
         for (const s of stars) {
             const was = s.z; s.z -= v; if (s.z < .04) { s.z = 1; s.x = rand(-1, 1); s.y = rand(-1, 1); continue }
             const at = z => [W / 2 + s.x * W * .5 / z, H * .45 + s.y * H * .5 / z], [x, y] = at(s.z), [a, b] = at(was + warp * .05)
-            g.globalAlpha = Math.min(1, (1 - s.z) * 1.1); g.strokeStyle = s.x > .3 ? "#b9a4ff" : "#f6f3fb"; g.lineWidth = Math.min(3, .9 / s.z ** .6); g.beginPath(); g.moveTo(a, b); g.lineTo(x + .1, y); g.stroke()
+            g.globalAlpha = Math.min(1, (1 - s.z) * 1.1); g.strokeStyle = s.x > .3 ? ink[1] : ink[0]; g.lineWidth = Math.min(3, .9 / s.z ** .6); g.beginPath(); g.moveTo(a, b); g.lineTo(x + .1, y); g.stroke()
         }
     }
 
@@ -66,6 +67,7 @@
     // Started here, so nothing further down can stop it
     let before = 0; function frame(now) { const t = Math.min(.05, (now - before) / 1000); before = now; warp *= 1 - .9 * t; if (seen) { sky(t); move(t) } requestAnimationFrame(frame) }
     place(); let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; place() } else { const was = H; size(); for (const s of all) { s.y *= H / was; draw(s) } sky(0) } })
+    new MutationObserver(() => { dye(); sky(0) }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })   // the switch
     new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting }).observe(hero)
     if (!still.matches) requestAnimationFrame(frame); else addEventListener("pointermove", () => all.forEach(draw))
 
