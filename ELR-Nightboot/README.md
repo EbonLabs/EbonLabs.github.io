@@ -1,1 +1,0 @@
-Nightboot used to live at this address. Versions 0.19 to 0.21 look for updates in `appcast.xml` here, so the next release has to be copied in once, unchanged, as it is signed. After everybody has that one, this folder can go. The other files send old links to the new address.
