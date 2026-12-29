@@ -52,8 +52,9 @@
     const feel = (s, m) => { if (s.mouth) s.mouth.setAttribute("d", mouths[m]) }
     const top = k => port.offsetTop + 60 - k.tall, draw = s => {
         s.el.style.transform = `translate(${s.x}px, ${s.y}px)`; s.svg.style.transform = `rotate(${s.r}deg)`; if (s.distant) return
-        s.el.style.clipPath = s.line == null ? "" : `inset(-200px -200px ${s.y + s.k.h * s.u / 2 - s.line}px -200px)`   // the rest of it is in the port
-        const a = Math.atan2(mouse.y - s.y, mouse.x - s.x) - s.r * Math.PI / 180; s.pupils.setAttribute("transform", `translate(${(Math.cos(a) * 2.6).toFixed(2)} ${(Math.sin(a) * 2.6).toFixed(2)})`)
+        const cut = s.line == null ? "" : `inset(-200px -200px ${s.y + s.k.h * s.u / 2 - s.line}px -200px)`; if (cut !== s.cut) s.el.style.clipPath = s.cut = cut   // the rest of it is in the port
+        const a = Math.atan2(mouse.y - s.y, mouse.x - s.x) - s.r * Math.PI / 180; look = `translate(${(Math.cos(a) * 2.6).toFixed(1)} ${(Math.sin(a) * 2.6).toFixed(1)})`
+        if (look !== s.look) s.pupils.setAttribute("transform", s.look = look)   // each change draws the whole thing again, which is a lot for a phone
     }
     const measure = () => { size(); const small = W < 800; here = all.filter(s => { const on = !small || (s.distant ? s.i < 4 : s.i < 7); s.el.hidden = !on; return on }); for (const s of here) { s.u = (small ? .8 : 1.18) * s.size; s.el.style.width = `${s.k.w * s.u}px`; s.el.style.height = `${s.k.h * s.u}px`; s.el.style.margin = `${-s.k.h * s.u / 2}px 0 0 ${-s.k.w * s.u / 2}px`; s.rad = (s.k.w + s.k.h) / 4 * s.u } }
     const home = s => { s.x = s.px * W; s.y = s.py * H }, place = () => { measure(); for (const s of here) { home(s); draw(s) } sky(0) }
