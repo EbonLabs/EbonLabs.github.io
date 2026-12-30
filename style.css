@@ -54,3 +54,10 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 44px; display: flex;
 @media (max-width: 800px) { .hole { display: none } article { margin-inline: -12px; border-radius: 28px } article .in { padding: 28px 22px 8px } .shot { margin: 14px 10px 10px; perspective: none } .shot img, .shot:hover img { transform: none; border-radius: 18px } .big { font-size: 21px } }
 @media (max-width: 560px) { header .wordmark { width: 112px } nav { gap: 14px; font-size: 15px } nav a[href="https://github.com/EbonLabs"] { display: none } .hello { padding: 44px 0 52px } .go { flex-direction: column; align-items: stretch } .go .button { text-align: center; padding: 15px 20px } }
 @media (max-width: 400px) { header .wordmark { width: 80px } nav { gap: 10px; font-size: 14px } .theme { width: 34px; height: 34px } }
+
+/* The guides page: a card for each app */
+.guides { padding: 70px 0 110px } .guides h1 { position: static; display: block; padding: 0; text-align: left; font-size: clamp(34px, 5.4vw, 64px); pointer-events: auto } .lead { font-size: clamp(18px, 2vw, 21px); margin-top: 14px; max-width: 34em }
+.guide.guide { align-items: stretch; min-height: 0 } .guide .icon { align-self: flex-start }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px } .guide { display: flex; flex-direction: column; padding: 30px; border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(160deg, var(--one), var(--two)) } .guide h2 { font-size: 32px; margin-bottom: 8px }
+.guide ul { list-style: none; padding: 0; margin: 20px 0 26px } .guide li + li { border-top: 1px solid var(--line) } .guide li a { display: block; padding: 11px 0; color: var(--text); font-weight: 600; font-size: 16px; text-decoration: none } .guide li a:hover { color: var(--link) } .guide .go { margin: auto 0 0 } .guide .button { flex: 1; text-align: center }
+@media (max-width: 960px) { .three { grid-template-columns: 1fr } } @media (max-width: 800px) { .guides { padding: 44px 0 60px } .guide { margin-inline: -12px; padding: 26px 22px } nav .wide { display: none } }
