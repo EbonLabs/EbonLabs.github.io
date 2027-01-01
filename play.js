@@ -18,7 +18,7 @@
         }
     }
 
-    const { kinds, mouths, colours: { violet, pink, teal, amber, blue, coral } } = cast   // drawn in cast.js, as the rest of the page uses them too
+    const { kinds, mouths, colours: { violet, pink, teal, amber, blue, coral } } = cast   // drawn in shared/cast.js, as the rest of the page uses them too
     // Who is there, where they start, and how big they are. A phone gets the first seven, and the small blurry ones further away can't be picked up
     const near = [["usb", violet, .13, .27, 1, "smile"], ["floppy", pink, .1, .62, 1, "o"], ["laptop", teal, .87, .25, 1, "smile"], ["cd", coral, .9, .6, 1], ["sd", blue, .3, .84, 1, "flat"], ["bin", amber, .72, .84, 1, "o"], ["usb", amber, .5, .15, .9, "o"],
         ["drive", blue, .27, .15, .95, "smile"], ["usb", pink, .84, .86, .95, "smile"], ["floppy", amber, .7, .15, .75, "smile"], ["sd", violet, .16, .88, .85, "o"]]

@@ -1,4 +1,5 @@
 // The characters: how each one is drawn, and the ones that sit about on the page. The banner in play.js throws the same ones around.
+// The pages of all the apps load this one file, like shared/kofi.js, so change it only here. It brings its own style, which goes first so that a page can change it.
 const cast = (() => {
     // Everything that floats about. Each kind says how it looks, which way round it goes in, and what the port has to say about it
     const dark = "#15111f", pale = "#cfc8de", box = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`
@@ -21,6 +22,15 @@ const cast = (() => {
             draw: m => `<path d="M-32 -31H32L25 40A7 7 0 0 1 18 46H-18A7 7 0 0 1 -25 40Z" fill="var(--c)"/>` + [-14, 0, 14].map(x => `<path d="M${x} 17L${x * .9} 36" stroke="#000" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>`).join("") + box(-11, -46, 22, 9, 4, "#a59cbb") + box(-39, -40, 78, 11, 5, pale) + face(0, -14, m) },
         mug: { name: "A mug of coffee", w: 96, h: 92, draw: m => `<path d="M30 -14H36A14 14 0 0 1 36 18H26" fill="none" stroke="var(--c)" stroke-width="9"/><g class="steam" fill="none" stroke="${pale}" stroke-width="4" stroke-linecap="round"><path d="M-22 -32q-5 -6 0 -12"/><path d="M-4 -32q-5 -6 0 -12"/><path d="M14 -32q-5 -6 0 -12"/></g><path d="M-40 -26H32V30A16 16 0 0 1 16 46H-24A16 16 0 0 1 -40 30Z" fill="var(--c)"/>` + box(-40, -26, 72, 9, 3, "#5b3a2e") + face(-4, 2, m) },
     }
+    const style = document.createElement("style"); style.textContent = `
+        .cast { display: flex; align-items: flex-end; gap: clamp(10px, 1.6vw, 22px) }
+        .sitter { position: relative; flex: 0 1 auto; width: var(--w); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); -webkit-tap-highlight-color: #0000 } .sitter svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100% } .sitter:hover { transform: translateY(-6px) rotate(-3deg) } .sitter .eyes { animation: blink 5s var(--d) infinite }
+        .hop svg { animation: hop .6s cubic-bezier(.3, 1.3, .5, 1) } @keyframes hop { 0%, 100% { transform: none } 18% { transform: scale(1.12, .84) } 50% { transform: translateY(-34px) scale(.95, 1.06) rotate(5deg) } 82% { transform: scale(1.08, .9) } }
+        .steam { animation: steam 2.4s infinite alternate ease-in-out } @keyframes steam { to { transform: translateY(-5px); opacity: .45 } }
+        .bubble { position: absolute; z-index: 6; bottom: calc(100% + 12px); left: 50%; width: max-content; max-width: 230px; transform: translateX(calc(-50% + var(--over, 0px))); padding: 9px 15px; border-radius: 16px; background: var(--c); color: #15111f; font: 650 16px/1.25 Saira, sans-serif; pointer-events: none } .bubble:empty { display: none }
+        @keyframes blink { 0%, 95%, 100% { transform: none } 97% { transform: scaleY(.08) } }
+        @media (prefers-reduced-motion: reduce) { .sitter, .sitter * { transition: none !important; animation: none !important } }`; document.head.prepend(style)
+
     const colours = { violet: "#a78bfa", pink: "#ff7eb6", teal: "#5ed6c0", amber: "#ffb454", blue: "#6cb6ff", coral: "#ff8a70" }
 
     // <div class="cast" data-cast="bin amber 1 smile Feed me; usb pink .8 o"> sits them in a row: kind, colour, size, mouth and what it says when it's poked
