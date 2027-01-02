@@ -11,7 +11,7 @@
 body { background: var(--bg); color: var(--mid); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow-x: clip }
 h1, h2, .button, .big, .port p { font-family: Saira, sans-serif; line-height: 1.12; text-wrap: balance } h2 { color: var(--text); font-size: clamp(30px, 4vw, 44px); font-weight: 680 }
 a { color: var(--link) } :focus-visible { outline: 3px solid var(--link); outline-offset: 4px; border-radius: 8px }
-.wordmark { display: block; height: auto; overflow: visible; color: var(--text); width: 150px } .wordmark [fill="#A78BFA"] { fill: var(--mark) }
+.wordmark { display: block; height: auto; overflow: visible; color: var(--text); width: 170px } .wordmark [fill="#A78BFA"] { fill: var(--mark) }
 main, footer, header { width: min(1160px, 100% - 40px); margin-inline: auto }
 
 /* The top: stars on a canvas, things that play.js makes and moves, and a port to put them in */
@@ -47,8 +47,13 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 44px; display: flex;
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
 /* Phones: the cards go nearly to the edges, the pictures lie flat and whole, and the buttons fill the width */
 @media (max-width: 800px) { .hole { display: none } article { margin-inline: -12px; border-radius: 28px } article .in { padding: 28px 22px 8px } .shot { margin: 14px 10px 10px; perspective: none } .shot img, .shot:hover img { transform: none; border-radius: 18px } .big { font-size: 21px } }
-@media (max-width: 560px) { header .wordmark { width: 112px } nav { gap: 14px; font-size: 15px } nav a[href="https://github.com/EbonLabs"] { display: none } .hello { padding: 44px 0 52px } .go { flex-direction: column; align-items: stretch } .go .button { text-align: center; padding: 15px 20px } }
-@media (max-width: 400px) { header .wordmark { width: 80px } nav { gap: 10px; font-size: 14px } .theme { width: 34px; height: 34px } }
+/* Every Ebon Labs page has letters of the same size in its logo: .17 of how wide it was drawn, .13 on a phone */
+@media (max-width: 720px) { header .wordmark { width: 130px } }
+@media (max-width: 560px) { nav { gap: 14px; font-size: 15px } nav a[href="https://github.com/EbonLabs"] { display: none } .hello { padding: 44px 0 52px } .go { flex-direction: column; align-items: stretch } .go .button { text-align: center; padding: 15px 20px } }
+@media (max-width: 440px) { nav { gap: 10px; font-size: 14px } .theme { width: 34px; height: 34px } }
+@media (max-width: 410px) { nav { gap: 8px; font-size: 13px } }
+@media (max-width: 380px) { header .wordmark { width: 112px } }
+@media (max-width: 365px) { header .wordmark { width: 104px } }
 
 /* The banner's characters, colours and glow, carried on down the page. Each app has a colour of its own, and shared/cast.js sits the characters on the cards */
 :root { --own: #a78bfa; --ownink: #c9b6ff; --dot: #b9a4ff } .kerric-colours { --own: #6cb6ff; --ownink: #9accff } .torbin-colours { --own: #ff7eb6; --ownink: #ffa3cb } .coffee { --own: #ffb454; --ownink: #ffcb87 } .thanks:not(.coffee) { --own: #5ed6c0; --ownink: #86e5d3 }
