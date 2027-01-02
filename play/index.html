@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You found the bug</title>
+<meta name="description" content="Two small games, hidden at Ebon Labs.">
+<meta name="theme-color" content="#0b0813">
+<link rel="icon" type="image/svg+xml" href="../art/icon.svg">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../style.css">
+<script src="../shared/cast.js" defer></script>
+<script src="../bug.js" defer></script>
+<script src="../play/games.js" defer></script>
+<style>
+:root { --floor: #1c1430; --edge: #4a3a78; --rack: #151022; --slot: #2f2745 } :root[data-theme=light] { --floor: #ded4f4; --edge: #b6a4e2; --rack: #fff; --slot: #ddd3f2 }
+html { overflow: hidden } .stage { position: relative; height: 100vh; height: 100svh; min-height: 300px; overflow: hidden; background: var(--hero) }
+.playing .stage { touch-action: none; -webkit-user-select: none; user-select: none; cursor: none } .playing.flies .stage { cursor: pointer } .playing header .theme { display: none } .playing header { pointer-events: none } .playing.flies header > a { visibility: hidden }
+.score { display: flex; align-items: center; gap: 18px; color: var(--text); font: 680 20px/1.2 Saira, sans-serif; font-variant-numeric: tabular-nums } .lives { display: flex; gap: 5px } .lives i { width: 20px; height: 18px; border-radius: 3px; background: #d99a56; box-shadow: inset 0 5px #b87a3c; transition: .25s } .lives .gone { opacity: .22; transform: scale(.8) }
+.words { position: absolute; z-index: 2; left: 0; right: 0; top: 42%; width: auto; transform: translateY(-58%); padding: 0 22px; text-align: center } .playing .words, .playing .stage > .cast, .playing .pick { visibility: hidden; opacity: 0 }
+.words h1 { position: static; display: block; padding: 0; margin-bottom: 14px; font-size: clamp(38px, 7vw, 84px) } .words h1 em { display: inline; min-height: 0 } .words p { max-width: 32em; margin: 0 auto 22px; font-size: 18px; text-wrap: balance }
+.pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px } .pair button { border: 0; cursor: pointer; min-width: 150px; font-size: 18px; transition: none } #one { background: #ffb454; color: #15111f } #two { background: #8fd14f; color: #15111f } .pair button:hover { filter: brightness(1.08) }
+.stage > .cast { position: absolute; z-index: 1; left: 50%; bottom: calc(var(--floor-h, 80px) - 4px); translate: -50%; width: max-content; max-width: calc(100vw - 32px) }
+.flyer::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 9px); margin-left: -6px; width: 12px; height: 12px; border-radius: 50%; background: #8fd14f } .flyer:has(.bubble:not(:empty))::before { opacity: 0 }
+.pick { position: absolute; z-index: 2; inset: auto 0 0; height: var(--floor-h, 80px); display: grid; place-items: center; padding: 0 16px; color: var(--mid); font-size: 15px; text-align: center }
+.floor { position: absolute; inset: auto 0 0; height: var(--floor-h, 80px); background: var(--floor); border-top: 3px solid var(--edge) }
+.box, .drop, .gate, .me { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform } .drop, .me { z-index: 1 } .box { z-index: 2; visibility: hidden } .playing:not(.flies) .box { visibility: visible } .field svg { display: block; overflow: visible }
+.say { position: absolute; z-index: 4; left: 0; top: 0; width: max-content; max-width: 240px; padding: 7px 14px; border-radius: 15px; background: #ffb454; color: #15111f; font: 650 17px/1.25 Saira, sans-serif; text-align: center; pointer-events: none } .say:empty { display: none }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (max-height: 520px) { header { padding-top: 14px } .words { top: 52%; transform: translateY(-50%) } .words h1 { font-size: 34px; margin-bottom: 4px } .words p { margin-bottom: 12px; font-size: 15px } .stage > .cast, .pick { display: none } }   /* a phone on its side */
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<header><a href="../" aria-label="Ebon Labs"><svg class="wordmark" role="img" aria-label="Ebon Labs" xmlns="http://www.w3.org/2000/svg" viewBox="-13.4 -156 999.4 172"><g transform="translate(59.5 -50)"><mask id="l1v" maskUnits="userSpaceOnUse" x="-400" y="-400" width="800" height="800"><rect x="-400" y="-400" width="800" height="800" fill="#fff"/><path transform="translate(0 0) rotate(-30)" d="M-79.59 0Q0 -17 79.59 0Q0 17 -79.59 0Z" fill="#000" stroke="#000" stroke-width="16" /><path d="M0 0L103.9 -60.0L119.3 12.5L89.2 80.3Z" fill="#000"/></mask><g mask="url(#l1v)"><circle r="50" fill="none" stroke="currentColor" stroke-width="19"/></g><path transform="translate(0 0) rotate(-30)" d="M-79.59 0Q0 -17 79.59 0Q0 17 -79.59 0Z" fill="#A78BFA"/></g><path d="M0 -50A50 50 0 1 1 100 -50A50 50 0 1 1 0 -50ZM0 9V-150" transform="translate(158.5 0)" fill="none" stroke="currentColor" stroke-width="19" stroke-miterlimit="6"/><path d="M0 -50A50 50 0 1 1 100 -50A50 50 0 1 1 0 -50Z" transform="translate(297.5 0)" fill="none" stroke="currentColor" stroke-width="19" stroke-miterlimit="6"/><path d="M0 9V-109M0 -57A43 43 0 0 1 86 -57V9" transform="translate(436.5 0)" fill="none" stroke="currentColor" stroke-width="19" stroke-miterlimit="6"/><path d="M0 9V-150" transform="translate(610 0)" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="6"/><path d="M0 -50A50 50 0 1 1 100 -50A50 50 0 1 1 0 -50ZM100 9V-109" transform="translate(642 0)" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="6"/><path d="M0 -50A50 50 0 1 1 100 -50A50 50 0 1 1 0 -50ZM0 9V-150" transform="translate(774 0)" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="6"/><path d="M68 -80C62 -93 50 -100 37 -100C17 -100 6 -89 6 -75C6 -58 22 -54 37 -51C56 -47 72 -42 72 -25C72 -9 57 0 37 0C20 0 8 -7 2 -21" transform="translate(904 0)" fill="none" stroke="currentColor" stroke-width="12" stroke-miterlimit="6"/></svg></a><nav><div class="score" id="score" hidden><span id="count"></span><span class="lives" id="lives" role="img"><i></i><i></i><i></i></span></div><button class="theme" type="button" hidden><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button></nav></header>
+<main class="words"><h1 id="title">You found <em>the bug</em></h1>
+<p id="text">It was hiding two games. Catch everyone in the box, but not the bug. Or fly between the cables and the racks with a tap or the space bar.</p>
+<div class="pair"><button class="button" id="one" type="button">Packing</button><button class="button" id="two" type="button">Flying</button></div></main>
+<div class="cast" id="row" data-cast="bin teal .8 smile Do I look like I can fly?; usb violet .9 smile Window seat, please; mug coral .8 smile Milk, 3 sugars, no turbulence; floppy pink .85 o I've never been up before; laptop blue .85 flat Already in flight mode"></div>
+<div class="floor"></div><p class="pick">Poke whoever should do the flying</p>
+<div class="field" id="field"><div class="box" id="box"></div></div><div class="say" id="say" aria-hidden="true"></div>
+<div class="sr" id="news" role="status"></div>
+</div>
+</body>
+</html>
